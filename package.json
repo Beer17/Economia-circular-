@@ -1,0 +1,26 @@
+{
+  "name": "feria-economia-circular-juventudes",
+  "version": "1.0.0",
+  "description": "Sitio web de la Primera Feria de Economía Circular para Juventudes — 26 al 28 de febrero de 2027, Centro de Cultura Digital, Ciudad de México. Impulsado por el Instituto de Investigaciones Económicas y el Instituto de Investigaciones Jurídicas de la UNAM.",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Sitio estático listo para Vercel'",
+    "build": "echo 'Sin paso de compilación necesario (estático)'",
+    "start": "vercel dev",
+    "lint": "npx htmlhint index.html || true"
+  },
+  "keywords": [
+    "economia circular",
+    "juventudes",
+    "CDMX",
+    "UNAM",
+    "sustentabilidad",
+    "evento"
+  ],
+  "author": "Primera Feria de Economía Circular para Juventudes",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Beer17/Economia-circular-.git"
+  }
+}

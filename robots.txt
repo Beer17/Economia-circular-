@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://feria-economia-circular-juventudes.vercel.app/sitemap.xml
