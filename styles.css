@@ -6,27 +6,27 @@
 
 /* ---------- Variables y tema ---------- */
 :root {
-  --bg: #030305;
-  --bg-subtle: #0a0a12;
-  --card: rgba(5, 5, 7, 0.6);
-  --border: rgba(255, 255, 255, 0.08);
+  --bg: #f5eee3;
+  --bg-subtle: #f0e8e0;
+  --card: rgba(245, 238, 227, 0.8);
+  --border: rgba(255, 255, 255, 0.3);
 
-  /* Colores vivos y llamativos */
-  --c-vivo-azul: #00f2ea;    /* Cian eléctrico */
-  --c-vivo-morado: #bc13fe;  /* Magenta fuerte */
-  --c-vivo-rosa: #ff006e;    /* Rosa chock */
-  --c-vivo-amarillo: #ffbe0b;/* Amarillo sol */
-  --c-vivo-verde: #34d399;   /* Verde neón */
+  /* Palette de la marca: economía circular juventudes */
+  --c-principal: #ee5102;    /* Naranja */
+  --c-secundario: #034085;   /* Azul marino */
+  --c-accento: #bf8520;      /* Dorado */
+  --c-verde: #226c39;        /* Verde */
+  --c-error: #b00c3c;        /* Rojo */
 
-  --texto: #f8fafc;
-  --texto-suave: #94a3b8;
-  --texto-resaltado: #050507;
+  --texto: #030305;
+  --texto-suave: #5a5a5a;
+  --texto-resaltado: #034085;
 
-  /* Gradientes composables */
-  --grad-principal: linear-gradient(135deg, var(--c-vivo-azul), var(--c-vivo-morado));
-  --grad-secundario: linear-gradient(135deg, var(--c-vivo-rosa), var(--c-vivo-amarillo));
-  --grad-fondo: radial-gradient(ellipse at 30% 20%, rgba(0, 242, 234, 0.12), transparent 50%),
-                  radial-gradient(ellipse at 70% 80%, rgba(188, 19, 254, 0.1), transparent 50%),
+  /* Gradientes composibles con la nueva palette */
+  --grad-principal: linear-gradient(135deg, var(--c-principal), var(--c-secundario));
+  --grad-secundario: linear-gradient(135deg, var(--c-accento), var(--c-verde));
+  --grad-fondo: radial-gradient(ellipse at 30% 20%, rgba(237, 81, 2, 0.12), transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(191, 133, 32, 0.1), transparent 50%),
                   var(--bg);
 }
 
@@ -125,7 +125,7 @@ body {
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--c-vivo-azul);
+  background: var(--c-principal);
 }
 
 .container {
@@ -165,10 +165,10 @@ p {
   font-size: 0.95rem;
 }
 
-.text-primary { color: var(--c-vivo-azul); }
-.text-secondary { color: var(--c-vivo-morado); }
-.text-accent { color: var(--c-vivo-rosa); }
-.text-success { color: var(--c-vivo-verde); }
+.text-primary { color: var(--c-principal); }
+.text-secondary { color: var(--c-secundario); }
+.text-accent { color: var(--c-accento); }
+.text-success { color: var(--c-verde); }
 
 .bg-gradient-primary { background: var(--grad-principal); }
 .bg-gradient-secondary { background: var(--grad-secundario); }
@@ -184,16 +184,19 @@ p {
   top: 0;
   left: 0;
   width: 100%;
-  background: rgba(3, 3, 5, 0.92);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(245, 238, 227, 0.98);
+  backdrop-filter: blur(25px) saturate(180%) brightness(1.02);
+  -webkit-backdrop-filter: blur(25px) saturate(180%) brightness(1.02);
   z-index: 1000;
   border-bottom: 1px solid var(--border);
-  transition: box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(237, 81, 2, 0.1);
 }
 
 .header.scrolled {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  background: rgba(245, 238, 227, 0.99);
+  box-shadow: 0 4px 25px rgba(237, 81, 2, 0.15);
+  border-bottom: 1px solid var(--c-principal);
 }
 
 .header .container {
@@ -201,44 +204,61 @@ p {
   align-items: center;
   justify-content: space-between;
   height: 68px;
+  padding: 0 var(--gap-sm);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--texto);
-  letter-spacing: -0.3px;
+  gap: 0.75rem;
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--c-secundario);
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  font-style: italic;
 }
 
 .logo .icon {
-  width: 32px;
-  height: 32px;
-  filter: drop-shadow(0 0 12px var(--c-vivo-azul));
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--c-principal), var(--c-accento));
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--bg);
+  box-shadow: 0 4px 12px rgba(237, 81, 2, 0.3);
   animation: pulse-suave 3s ease-in-out infinite;
 }
 
 .logo .tag {
-  font-size: 0.6rem;
-  color: var(--c-vivo-rosa);
+  font-size: 0.55rem;
+  color: var(--c-principal);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
+  background: rgba(237, 81, 2, 0.1);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-left: 0.25rem;
 }
 
 .nav {
   display: flex;
-  gap: 1.8rem;
+  gap: 2.2rem;
 }
 
 .nav a {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--texto-suave);
   position: relative;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
+  font-family: "Inter", sans-serif;
+  transition: color 0.2s ease;
 }
 
 .nav a::after {
@@ -248,12 +268,12 @@ p {
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--c-vivo-azul), var(--c-vivo-rosa));
+  background: linear-gradient(90deg, var(--c-principal), var(--c-accento));
   transition: width 0.3s ease;
 }
 
 .nav a:hover {
-  color: var(--texto);
+  color: var(--c-secundario);
 }
 
 .nav a:hover::after { width: 100%; }
@@ -264,21 +284,22 @@ p {
   right: 2rem;
   bottom: 2rem;
   z-index: 100;
-  background: linear-gradient(135deg, var(--c-vivo-rosa), var(--c-vivo-morado));
+  background: linear-gradient(135deg, var(--c-principal), var(--c-secundario));
   color: var(--bg);
-  padding: 1rem 1.5rem;
+  padding: 1rem 2rem;
   border-radius: 50px;
   font-weight: 700;
   font-size: 0.95rem;
-  box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0 10px 35px rgba(237, 81, 2, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   border: none;
   cursor: pointer;
 }
 
 .btn-fijo:hover {
   transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 16px 40px rgba(255, 0, 110, 0.55);
+  box-shadow: 0 16px 50px rgba(237, 81, 2, 0.55);
 }
 
 /* ---------- Hero ---------- */
@@ -309,7 +330,7 @@ p {
 .blob-1 {
   width: 480px;
   height: 480px;
-  background: var(--c-vivo-azul);
+  background: var(--c-principal);
   top: -8%;
   left: -12%;
   animation-delay: 0s;
@@ -318,7 +339,7 @@ p {
 .blob-2 {
   width: 420px;
   height: 420px;
-  background: var(--c-vivo-morado);
+  background: var(--c-secundario);
   bottom: -10%;
   right: -8%;
   animation-delay: -4s;
@@ -327,7 +348,7 @@ p {
 .blob-3 {
   width: 340px;
   height: 340px;
-  background: var(--c-vivo-rosa);
+  background: var(--c-accento);
   top: 45%;
   left: 55%;
   animation-delay: -8s;
@@ -367,9 +388,9 @@ p {
 /* Etiqueta de convocatoria */
 .etiqueta {
   display: inline-block;
-  background: rgba(0, 242, 234, 0.18);
-  border: 1px solid rgba(0, 242, 234, 0.4);
-  color: var(--c-vivo-azul);
+  background: rgba(237, 81, 2, 0.18);
+  border: 1px solid rgba(237, 81, 2, 0.4);
+  color: var(--c-principal);
   padding: 0.5rem 1.2rem;
   border-radius: 50px;
   font-weight: 700;
@@ -390,6 +411,15 @@ p {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 1rem;
+}
+
+/* Subtítulo con color principal */
+.subtitulo {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  color: var(--texto-suave);
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
 }
 
 /* Subtítulo */
@@ -424,7 +454,7 @@ p {
 
 .dato-hero .label {
   font-size: 0.68rem;
-  color: var(--c-vivo-azul);
+  color: var(--c-principal);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -456,7 +486,7 @@ p {
 .campo-cronometro .numero {
   font-size: 1.4rem;
   font-weight: 800;
-  color: var(--c-vivo-azul);
+  color: var(--c-principal);
 }
 
 .campo-cronometro .unidad {
@@ -488,26 +518,26 @@ p {
 .btn-hero.primario {
   background: var(--grad-principal);
   color: var(--bg);
-  box-shadow: 0 8px 25px rgba(0, 242, 234, 0.4);
+  box-shadow: 0 8px 25px rgba(237, 81, 2, 0.4);
 }
 
 .btn-hero.primario:hover {
   transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 12px 35px rgba(0, 242, 234, 0.55);
+  box-shadow: 0 12px 35px rgba(237, 81, 2, 0.55);
   filter: brightness(1.08);
 }
 
 .btn-hero.secundario {
   background: transparent;
-  color: var(--c-vivo-azul);
-  border: 2px solid var(--c-vivo-azul);
+  color: var(--c-secundario);
+  border: 2px solid var(--c-secundario);
   box-shadow: none;
 }
 
 .btn-hero.secundario:hover {
-  background: var(--c-vivo-azul);
+  background: var(--c-secundario);
   color: var(--bg);
-  box-shadow: 0 6px 20px rgba(0, 242, 234, 0.35);
+  box-shadow: 0 6px 20px rgba(3, 64, 133, 0.35);
 }
 
 /* ---------- Secciones ---------- */
@@ -519,6 +549,11 @@ p {
 /* Fondo alternado para secciones */
 .seccion:nth-child(even) {
   background: var(--bg-subtle);
+}
+
+/* Fondo de la sección de héroe */
+.hero {
+  background: var(--bg);
 }
 
 .seccion .container {
@@ -547,7 +582,7 @@ p {
   left: 0;
   width: 40px;
   height: 3px;
-  background: linear-gradient(90deg, var(--c-vivo-azul), var(--c-vivo-morado));
+  background: linear-gradient(90deg, var(--c-principal), var(--c-secundario));
   border-radius: 2px;
 }
 
@@ -568,9 +603,9 @@ p {
 }
 
 .tarjeta:hover {
-  border-color: rgba(0, 242, 234, 0.3);
+  border-color: rgba(237, 81, 2, 0.2);
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
 /* Grid de 2 columnas responsivo */
@@ -597,22 +632,22 @@ p {
 }
 
 .tarjeta-dato:hover {
-  border-color: var(--c-vivo-azul);
+  border-color: var(--c-principal);
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 242, 234, 0.08);
+  box-shadow: 0 6px 15px rgba(237, 81, 2, 0.08);
   transition: all 0.2s ease;
 }
 
 .numero-tarjeta {
   font-size: 2.2rem;
   font-weight: 900;
-  color: var(--c-vivo-azul);
+  color: var(--c-principal);
   margin-bottom: 0.4rem;
 }
 
 .etiqueta-tarjeta {
   font-size: 0.85rem;
-  color: var(--c-vivo-morado);
+  color: var(--c-accento);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -631,8 +666,8 @@ p {
 }
 
 .enfoque .grid-2 .tarjeta:hover {
-  border-color: var(--c-vivo-morado);
-  box-shadow: 0 10px 25px rgba(188, 19, 254, 0.15);
+  border-color: var(--c-accento);
+  box-shadow: 0 10px 25px rgba(191, 133, 32, 0.15);
 }
 
 .tarjeta-enfoque .icono {
@@ -673,7 +708,7 @@ p {
 }
 
 .objetivo:hover {
-  border-color: var(--c-vivo-rosa);
+  border-color: var(--c-principal);
   transform: translateX(6px);
 }
 
@@ -681,7 +716,7 @@ p {
   flex-shrink: 0;
   font-size: 1.8rem;
   font-weight: 900;
-  color: var(--c-vivo-morado);
+  color: var(--c-principal);
   min-width: 36px;
   text-align: center;
 }
@@ -703,14 +738,14 @@ p {
 }
 
 .logistica .grid-3 .tarjeta:hover {
-  border-color: var(--c-vivo-verde);
-  box-shadow: 0 10px 25px rgba(52, 211, 153, 0.12);
+  border-color: var(--c-verde);
+  box-shadow: 0 10px 25px rgba(34, 108, 57, 0.12);
 }
 
 .logistica .tarjeta.meta {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, rgba(255, 190, 11, 0.18), rgba(255, 0, 110, 0.15));
-  border: 2px solid var(--c-vivo-amarillo);
+  background: linear-gradient(135deg, rgba(237, 81, 2, 0.18), rgba(237, 81, 2, 0.15));
+  border: 2px solid var(--c-principal);
   position: relative;
   overflow: hidden;
 }
@@ -724,11 +759,11 @@ p {
   bottom: 0;
   background: conic-gradient(
     from 0deg,
-    var(--c-vivo-amarillo),
-    var(--c-vivo-rosa),
-    var(--c-vivo-morado),
-    var(--c-vivo-verde),
-    var(--c-vivo-azul)
+    var(--c-principal),
+    var(--c-secundario),
+    var(--c-accento),
+    var(--c-verde),
+    var(--c-error)
   );
   animation: rotate-meta 8s linear infinite;
   pointer-events: none;
@@ -757,8 +792,8 @@ p {
 
 /* ---------- Infraestructura digital ---------- */
 .infra .tarjeta {
-  background: linear-gradient(135deg, rgba(0, 242, 234, 0.08), rgba(52, 211, 153, 0.05));
-  border: 1px dashed var(--c-vivo-azul);
+  background: linear-gradient(135deg, rgba(245, 238, 227, 0.08), rgba(240, 232, 224, 0.05));
+  border: 1px dashed var(--c-secundario);
   border-radius: 24px;
   padding: 2.5rem 2rem;
   text-align: center;
@@ -769,7 +804,7 @@ p {
 .infra .tarjeta h3 {
   font-size: 1.3rem;
   margin-bottom: 0.5rem;
-  color: var(--c-vivo-azul);
+  color: var(--c-secundario);
 }
 
 .infra .tarjeta p {
@@ -784,8 +819,8 @@ p {
 }
 
 .superpoderes .grid-2 .tarjeta:hover {
-  border-color: var(--c-vivo-azul);
-  box-shadow: 0 10px 25px rgba(0, 242, 234, 0.12);
+  border-color: var(--c-principal);
+  box-shadow: 0 10px 25px rgba(237, 81, 2, 0.12);
 }
 
 .tarjeta-super h3 {
@@ -806,9 +841,9 @@ p {
 }
 
 .rutas .grid-3 .tarjeta:hover {
-  border-color: var(--c-vivo-morado);
+  border-color: var(--c-accento);
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(188, 19, 254, 0.15);
+  box-shadow: 0 12px 30px rgba(191, 133, 32, 0.15);
 }
 
 .ruta h3 {
@@ -829,21 +864,21 @@ p {
   border-radius: 30px;
   font-weight: 700;
   font-size: 0.85rem;
-  color: var(--c-vivo-morado);
-  border: 2px solid var(--c-vivo-morado);
+  color: var(--c-principal);
+  border: 2px solid var(--c-principal);
   transition: all 0.3s ease;
 }
 
 .btn-ruta:hover {
-  background: var(--c-vivo-morado);
+  background: var(--c-principal);
   color: var(--bg);
-  box-shadow: 0 6px 20px rgba(188, 19, 254, 0.4);
+  box-shadow: 0 6px 20px rgba(237, 81, 2, 0.4);
 }
 
 /* ---------- Convocatoria ---------- */
 .convocatoria .tarjeta {
-  background: linear-gradient(135deg, rgba(255, 0, 110, 0.15), rgba(188, 19, 254, 0.1));
-  border: 2px solid var(--c-vivo-rosa);
+  background: linear-gradient(135deg, rgba(237, 81, 2, 0.15), rgba(191, 133, 32, 0.1));
+  border: 2px solid var(--c-principal);
   border-radius: 24px;
   padding: 2.5rem 2rem;
   text-align: center;
@@ -887,19 +922,19 @@ p {
 
 .convocatoria .btn-primario:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 242, 234, 0.4);
+  box-shadow: 0 8px 20px rgba(237, 81, 2, 0.4);
 }
 
 .convocatoria .btn-secundario {
   background: transparent;
-  color: var(--c-vivo-rosa);
-  border: 2px solid var(--c-vivo-rosa);
+  color: var(--c-principal);
+  border: 2px solid var(--c-principal);
 }
 
 .convocatoria .btn-secundario:hover {
-  background: var(--c-vivo-rosa);
+  background: var(--c-principal);
   color: var(--bg);
-  box-shadow: 0 6px 20px rgba(255, 0, 110, 0.35);
+  box-shadow: 0 6px 20px rgba(237, 81, 2, 0.35);
 }
 
 /* ---------- Contacto ---------- */
@@ -913,14 +948,14 @@ p {
 }
 
 .contacto .grid-2 .dato:hover {
-  border-color: var(--c-vivo-azul);
+  border-color: var(--c-secundario);
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 242, 234, 0.12);
+  box-shadow: 0 8px 20px rgba(3, 64, 133, 0.12);
 }
 
 .contacto .dato .label {
   font-size: 0.8rem;
-  color: var(--c-vivo-azul);
+  color: var(--c-secundario);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -957,7 +992,7 @@ p {
 .marca .icon {
   width: 28px;
   height: 28px;
-  filter: drop-shadow(0 0 8px var(--c-vivo-azul));
+  filter: drop-shadow(0 0 8px var(--c-principal));
 }
 
 .texto-pie {
@@ -976,13 +1011,13 @@ p {
 }
 
 .redes a {
-  color: var(--c-vivo-azul);
+  color: var(--c-principal);
   font-size: 1.3rem;
   transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .redes a:hover {
-  color: var(--c-vivo-morado);
+  color: var(--c-secundario);
   transform: translateY(-2px);
 }
 
@@ -1033,7 +1068,7 @@ p {
   }
 
   .menu-movil a:hover {
-    color: var(--c-vivo-azul);
+    color: var(--c-principal);
   }
 
   .btn-menu {
@@ -1104,12 +1139,12 @@ p {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--c-vivo-azul);
+  outline: 2px solid var(--c-principal);
   outline-offset: 2px;
 }
 
 button:not(.btn-fijo):focus-visible {
-  outline: 2px solid var(--c-vivo-morado);
+  outline: 2px solid var(--c-secundario);
   outline-offset: 2px;
 }
 
