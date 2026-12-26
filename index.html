@@ -15,10 +15,8 @@
   <meta name="language" content="Spanish" />
 
   <link rel="canonical" href="https://feria-economia-circular-juventudes.vercel.app" />
-  <link rel="preload" as="style" href="styles.css" />
-  <link rel="preload" as="image" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2300f2ea'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23050507'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2300f2ea'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23050507'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ee5102'/%3E%3Ccircle cx='50' cy='50' r='28' fill='%23f5eee3'/%3E%3C/svg%3E" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://feria-economia-circular-juventudes.vercel.app" />
@@ -97,31 +95,31 @@
 
   <header class="header" id="cabecera">
     <div class="container">
-      <a href="#" class="logo" aria-label="Inicio">
-        <span class="icon">♻</span>
+      <a href="#inicio" class="logo" aria-label="Inicio">
+        <span class="icon" aria-hidden="true">♻</span>
         <span class="texto">Feria Circular <span class="tag">Juventudes</span></span>
       </a>
 
-      <button class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="menu-lista" id="menu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#datos">Datos clave</a></li>
+          <li><a href="#enfoque">Enfoque y 11R</a></li>
+          <li><a href="#objetivos">Objetivos</a></li>
+          <li><a href="#logistica">Logística circular</a></li>
+          <li><a href="#superpoderes">Superpoderes y QR</a></li>
+          <li><a href="#rutas">Rutas por perfil</a></li>
+          <li><a href="#convocatoria">Convocatoria</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         <span class="barra"></span>
         <span class="barra"></span>
         <span class="barra"></span>
       </button>
     </div>
-
-    <nav class="nav" aria-label="Navegación principal">
-      <ul class="menu-lista" id="menu" role="menu">
-        <li><a href="#inicio" role="menuitem">Inicio</a></li>
-        <li><a href="#datos" role="menuitem">Datos clave</a></li>
-        <li><a href="#enfoque" role="menuitem">Enfoque y 11R</a></li>
-        <li><a href="#objetivos" role="menuitem">Objetivos</a></li>
-        <li><a href="#logistica" role="menuitem">Logística circular</a></li>
-        <li><a href="#superpoderes" role="menuitem">Superpoderes y QR</a></li>
-        <li><a href="#rutas" role="menuitem">Rutas por perfil</a></li>
-        <li><a href="#convocatoria" role="menuitem">Convocatoria</a></li>
-        <li><a href="#contacto" role="menuitem">Contacto</a></li>
-      </ul>
-    </nav>
   </header>
 
   <main id="contenido-principal">
@@ -403,7 +401,7 @@
           <h3>¿Tienes un proyecto circular?</h3>
           <p>La convocatoria está abierta para emprendimientos juveniles hasta diciembre. Presenta tu proyecto y conéctate con actores que pueden impulsarlo.</p>
           <div class="acciones">
-            <a href="mailto:feriacircularcdmx@gmail.com?subject=Convocatoria Feria Economía Circular Juventudes" class="btn btn-primario ancho-completo">Enviar proyecto por correo</a>
+            <a href="mailto:feriacircularcdmx@gmail.com?subject=Convocatoria%20Feria%20Econom%C3%ADa%20Circular%20Juventudes" class="btn btn-primario ancho-completo">Enviar proyecto por correo</a>
             <a href="#contacto" class="btn btn-secundario ancho-completo">Más información</a>
           </div>
           <p class="nota-convocatoria">Impulsan: Instituto de Investigaciones Económicas e Instituto de Investigaciones Jurídicas de la UNAM.</p>
@@ -445,7 +443,7 @@
   <footer class="pie">
     <div class="container">
       <div class="marca">
-        <span class="icon">♻</span>
+        <span class="icon" aria-hidden="true">♻</span>
         <span class="texto">Primera Feria de Economía Circular para Juventudes</span>
       </div>
       <p class="texto-pie">26 al 28 de febrero de 2027 · Centro de Cultura Digital, Ciudad de México</p>
@@ -458,7 +456,7 @@
     </div>
   </footer>
 
-  <button class="btn-fijo" onclick="scrollToTop()">Ir arriba</button>
+  <button type="button" class="btn-fijo" aria-label="Volver arriba">↑ Ir arriba</button>
 
   <script defer src="script.js"></script>
 </body>

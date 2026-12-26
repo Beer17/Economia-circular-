@@ -8,8 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveladoScroll();
   initCuentaRegresiva();
   initSuavesScroll();
-  initHeaderScroll();
-  initBotónArriba();
+  initScrollEffects();
+  initParallaxBlobs();
 });
 
 /* ---------- Menú móvil ---------- */
@@ -19,51 +19,55 @@ function initMenuMovil() {
 
   if (!boton || !menu) return;
 
+  const setMenuState = (abierto) => {
+    menu.classList.toggle("abierto", abierto);
+    boton.classList.toggle("activo", abierto);
+    boton.setAttribute("aria-expanded", String(abierto));
+    boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  };
+
   boton.addEventListener("click", () => {
-    const abierto = menu.classList.toggle("abierto");
-    boton.setAttribute("aria-expanded", aberto);
-    // Animación de las barras
-    const barras = boton.querySelectorAll(".barra");
-    if (abierto) {
-      barras[0].style.transform = "rotate(45deg) translate(5px, 5px)";
-      barras[1].style.opacity = "0";
-      barras[2].style.transform = "rotate(-45deg) translate(7px, -6px)";
-    } else {
-      barras[0].style.transform = "none";
-      barras[1].style.opacity = "1";
-      barras[2].style.transform = "none";
-    }
+    const abierto = !menu.classList.contains("abierto");
+    setMenuState(abierto);
   });
 
   // Cerrar al hacer clic en un enlace
-  document.querySelectorAll(".menu-lista a").forEach((enlace) => {
-    enlace.addEventListener("click", () => {
-      menu.classList.remove("abierto");
-      boton.setAttribute("aria-expanded", "false");
-      const barras = boton.querySelectorAll(".barra");
-      barras[0].style.transform = "none";
-      barras[1].style.opacity = "1";
-      barras[2].style.transform = "none";
-    });
+  menu.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => setMenuState(false));
+  });
+
+  // Cerrar con tecla Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("abierto")) {
+      setMenuState(false);
+      boton.focus();
+    }
   });
 }
 
 /* ---------- Revelado al scroll ---------- */
 function initReveladoScroll() {
+  const elementos = document.querySelectorAll(".reveal");
+  if (!elementos.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    elementos.forEach((el) => el.classList.add("visible"));
+    return;
+  }
+
   const observer = new IntersectionObserver(
     (entradas) => {
       entradas.forEach((entrada) => {
         if (entrada.isIntersecting) {
           entrada.target.classList.add("visible");
-          // Detener observación después de revelar
           observer.unobserve(entrada.target);
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
   );
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  elementos.forEach((el) => observer.observe(el));
 }
 
 /* ---------- Cuenta regresiva ---------- */
@@ -77,10 +81,12 @@ function initCuentaRegresiva() {
     segundos: document.getElementById("segundos"),
   };
 
-  if (!elementos.dias) return;
+  if (!elementos.dias || !elementos.horas || !elementos.minutos || !elementos.segundos) return;
+
+  let intervalo = null;
 
   const actualizar = () => {
-    const ahora = new Date().getTime();
+    const ahora = Date.now();
     const diferencia = fechaEvento - ahora;
 
     if (diferencia <= 0) {
@@ -88,14 +94,14 @@ function initCuentaRegresiva() {
       elementos.horas.textContent = "00";
       elementos.minutos.textContent = "00";
       elementos.segundos.textContent = "00";
-      clearInterval(intervalo);
+      if (intervalo) clearInterval(intervalo);
       return;
     }
 
-    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
-    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
-    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+    const dias = Math.floor(diferencia / 86400000);
+    const horas = Math.floor((diferencia % 86400000) / 3600000);
+    const minutos = Math.floor((diferencia % 3600000) / 60000);
+    const segundos = Math.floor((diferencia % 60000) / 1000);
 
     elementos.dias.textContent = String(dias).padStart(2, "0");
     elementos.horas.textContent = String(horas).padStart(2, "0");
@@ -103,73 +109,92 @@ function initCuentaRegresiva() {
     elementos.segundos.textContent = String(segundos).padStart(2, "0");
   };
 
-  actualizar(); // inmediato
-  const intervalo = setInterval(actualizar, 1000);
+  actualizar();
+  if (fechaEvento > Date.now()) {
+    intervalo = setInterval(actualizar, 1000);
+  }
 }
 
 /* ---------- Scroll suave para anclas ---------- */
 function initSuavesScroll() {
   document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
     enlace.addEventListener("click", (e) => {
-      const id = enlace.getAttribute("href").slice(1);
-      const destino = document.getElementById(id);
+      const href = enlace.getAttribute("href");
+      if (!href || href === "#") return;
+
+      const destino = document.getElementById(href.slice(1));
       if (destino) {
         e.preventDefault();
         const navbarHeight = 72;
-        const posicionY = destino.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
-        window.scrollTo({ top: posicionY, behavior: "smooth" });
+        const posicionY = destino.getBoundingClientRect().top + window.scrollY - navbarHeight;
+        window.scrollTo({ top: Math.max(0, posicionY), behavior: "smooth" });
       }
     });
   });
 }
 
-/* ---------- Header al hacer scroll ---------- */
-function initHeaderScroll() {
+/* ---------- Header y botón ir arriba al hacer scroll ---------- */
+function initScrollEffects() {
   const cabecera = document.querySelector(".header");
-  let ultimaPosicionY = window.pageYOffset;
+  const btnArriba = document.querySelector(".btn-fijo");
+  let ticking = false;
 
-  window.addEventListener("scroll", () => {
-    const posicionY = window.pageYOffset;
-    if (Math.abs(ultimaPosicionY - posicionY) < 10) return;
-
-    if (posicionY > 100) {
-      cabecera.classList.add("scrolled");
-    } else {
-      cabecera.classList.remove("scrolled");
+  const actualizarScroll = () => {
+    const posicionY = window.scrollY;
+    if (cabecera) {
+      cabecera.classList.toggle("scrolled", posicionY > 80);
     }
-    ultimaPosicionY = posicionY > 0 ? posicionY : 0;
-  });
+    if (btnArriba) {
+      btnArriba.classList.toggle("visible", posicionY > 400);
+    }
+    ticking = false;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(actualizarScroll);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  actualizarScroll();
+
+  if (btnArriba) {
+    btnArriba.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 }
 
-/* ---------- Botón ir arriba ---------- */
-function initBotónArriba() {
-  const btn = document.querySelector(".btn-fijo");
-  if (!btn) return;
-
-  window.addEventListener("scroll", () => {
-    if (window.pageYOffset > 400) {
-      btn.classList.add("visible");
-    } else {
-      btn.classList.remove("visible");
-    }
-  });
-
-  btn.addEventListener("click", (e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-});
-
 /* ---------- Efecto parallax ligero en blobs ---------- */
-document.addEventListener("mousemove", (e) => {
-  const xPercent = e.clientX / window.innerWidth - 0.5;
-  const yPercent = e.clientY / window.innerHeight - 0.5;
+function initParallaxBlobs() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const blobs = document.querySelectorAll(".blob");
-  blobs.forEach((blob, index) => {
-    const factor = (index + 1) * 10;
-    const x = xPercent * factor;
-    const y = yPercent * factor;
-    blob.style.transform = `translate(${x}px, ${y}px)`;
-  });
-});
+  const contenedor = document.querySelector(".fondo-blobs");
+  if (!contenedor) return;
+
+  let rafId = null;
+  let targetX = 0;
+  let targetY = 0;
+
+  document.addEventListener(
+    "mousemove",
+    (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 24;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 24;
+
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          contenedor.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+          rafId = null;
+        });
+      }
+    },
+    { passive: true }
+  );
+}
