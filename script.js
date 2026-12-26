@@ -3,6 +3,8 @@
    Script vanilla — interacciones, cuenta regresiva, scroll
    ============================================================ */
 
+document.documentElement.classList.add("js-reveal");
+
 document.addEventListener("DOMContentLoaded", () => {
   initMenuMovil();
   initReveladoScroll();
@@ -64,7 +66,7 @@ function initReveladoScroll() {
         }
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.01, rootMargin: "0px 0px 40px 0px" }
   );
 
   elementos.forEach((el) => observer.observe(el));
